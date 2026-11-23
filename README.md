@@ -4,10 +4,11 @@ MATLAB/Simulink sources for a Master's thesis in Automatic Control. This reposit
 
 ## Project files
 
-### Conventional PID — repository root
-- `GA_PID_Only.m` — GA optimizer (3 variables) and performance indicators.
-- `RWP_PID_Only.m` — uploaded PID fitness-function source (function inside: `RWP000001`).
-- `GAnonlinearRWP_PID_Only.slx` — PID Simulink diagram.
+### Conventional PID — single replacement archive in `PID/`
+- **[PID_Controller_Replacement.zip](PID/PID_Controller_Replacement.zip)** — contains the three replacement files supplied by the project owner, packaged as **one file** in GitHub.
+- Archive contents: `GA_PID_Only.m`, `RWP_PID_Only.m`, and `GAnonlinearRWP_PID_Only.slx`. Filename suffixes added by repeated downloads (`(1)`, `(2)`) were removed; original file contents are preserved byte-for-byte.
+- The replacement files have **identical bytes** to the three standalone PID files previously stored at the repository root. The old standalone root copies were removed to meet the one-archive request; Git history preserves prior versions.
+- **Run instructions:** download and extract the ZIP before opening in MATLAB/Simulink. The MATLAB functions currently call `RWP000001` and `GAnonlinearRWP`, so use working copies renamed to those names or consistently update references. The GA option `CrossoverFractio` also needs reviewing in a working copy.
 
 ### Fractional-order PID — `FOPID/`
 - `GA_FOPID_Only.m` — 5-variable GA optimizer and metrics.
@@ -31,8 +32,8 @@ MATLAB/Simulink sources for a Master's thesis in Automatic Control. This reposit
 
 ## Important before running
 
-1. The driver functions call `RWP000001` and `testnonlinearRWP2`, but their original uploaded files have different filenames. Make copies under matching primary function filenames before running.
-2. Scripts call `GAnonlinearRWP` and `GAnonlinearRWP2`, while uploaded models have `_PID_Only` / `_FOPID_Only` filename suffixes. Either use consistently renamed working copies or change corresponding model references in both driver and objective scripts.
+1. The drivers call `RWP000001` and `testnonlinearRWP2`, while the included source files use descriptive filenames; rename working copies or update function references consistently. Make copies under matching primary function filenames before running.
+2. Scripts call `GAnonlinearRWP` and `GAnonlinearRWP2`, while supplied models have `_PID_Only` / `_FOPID_Only` filename suffixes. Either use consistently renamed working copies or change corresponding model references in both driver and objective scripts.
 3. The PID optimizer source has a typo `CrossoverFractio`; check / correct to `CrossoverFraction` in a tested working copy.
 4. Ensure parameters `a=78`, `bp=1.08`, `br=198` are visible to Simulink, and verify that `yout.signals.values(:,2)` is the actual pendulum angle.
 5. The fractional controller block references the `fod` library. Verify library and MATLAB-version compatibility.
